@@ -1,0 +1,3 @@
+# keep chromium/ directory, but ignore the large embedded browser zip
+chromium/chrome-win64.zip
+chromium/chrome-win64.zip.tmp
