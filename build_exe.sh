@@ -1,0 +1,1 @@
+GOOS=windows GOARCH=amd64 go build -tags embed_chromium -o scrape.exe .
