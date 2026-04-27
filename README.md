@@ -40,13 +40,14 @@
 
 ## Windows 内置 Chromium（可选）
 
-如果你希望在 Windows 上不依赖系统 Chrome/Edge，可在构建时内置一个 `chrome-win64.zip`：
+项目提供了 [build_exe.sh](file:///home/rody/project/scrape/build_exe.sh) 用于在构建前自动下载 `chromium/chrome-win64.zip`（Chrome for Testing，win64），然后使用 `-tags embed_chromium` 构建：
 
-1) 准备 `chromium/chrome-win64.zip`（推荐用官方 Chrome for Testing 的 `chrome-win64.zip`，解压后应包含 `chrome-win64/chrome.exe`）
-2) 构建：
-- `GOOS=windows GOARCH=amd64 go build -tags embed_chromium -o scrape.exe .`
+- `bash build_exe.sh`
 
-不使用内置时可直接构建：
+可选：为了可复现构建，你也可以固定下载链接：
+- `CHROME_ZIP_URL="https://..." bash build_exe.sh`
+
+不使用内置时可直接构建（依赖系统 Chrome/Edge 或 CHROME_PATH）：
 - `GOOS=windows GOARCH=amd64 go build -o scrape.exe .`
 
 ## 使用方式（页面内操作）
